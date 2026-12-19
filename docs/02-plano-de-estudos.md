@@ -15,7 +15,8 @@ Faça antes de começar. O resultado define a fase de entrada.
 
 | Nível de entrada | Fase | Duração estimada com 1 h/dia |
 |---|---|---|
-| A1 ou A2 | Fase 1 | 5 a 7 meses |
+| A1 | Fase 1 | 11 a 13 meses |
+| A2 | Fase 1 | 5 a 7 meses |
 | B1 | Fase 2 | 3 a 8 meses |
 | B2 | Fase 3 | 3 a 10 meses |
 
