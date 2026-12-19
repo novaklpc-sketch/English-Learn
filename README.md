@@ -45,7 +45,17 @@ npm run build      # gera a pasta dist/
 npm run preview    # serve dist/ em http://localhost:4173
 ```
 
-A pasta `dist/` é estática e pode ser publicada em qualquer hospedagem de arquivos (GitHub Pages, Vercel, Netlify). O microfone só funciona em HTTPS ou em localhost.
+A pasta `dist/` é estática e pode ser publicada em qualquer hospedagem de arquivos. O microfone só funciona em HTTPS ou em localhost.
+
+### Publicar no GitHub Pages
+
+O workflow `.github/workflows/pages.yml` roda os testes, gera o build e publica a cada push no branch `main`. Para ativar:
+
+1. Em **Settings > Pages**, escolha **Source: GitHub Actions**. Em repositório privado, o Pages exige plano pago do GitHub.
+2. Faça um push no `main` ou rode o workflow em **Actions > Publicar no GitHub Pages > Run workflow**.
+3. O endereço fica em `https://<usuário>.github.io/English-Learn/`.
+
+No celular, abra o endereço no Chrome e use **Adicionar à tela inicial** para instalar o app.
 
 ### Testes
 
