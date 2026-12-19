@@ -1,6 +1,6 @@
 # Especificação do app English-Learn (MVP)
 
-**Status:** proposta, aguardando aprovação antes da construção.
+**Status:** MVP implementado. Instruções de uso no `README.md`.
 **Objetivo:** transformar o plano de `02-plano-de-estudos.md` em prática diária guiada, com conversa por voz com IA e correção no estilo que a pesquisa indica como mais eficaz.
 
 ## 1. Decisões técnicas propostas
@@ -58,7 +58,7 @@ Painel com sequência de dias, minutos por semana, cartões revisados e o monól
 
 ### R9. Configuração, privacidade e dados
 Tela para chave da API, modelo, voz e tempo diário. Botões para exportar e importar todos os dados em JSON e para apagar tudo.
-**Aceite:** exportar, apagar e importar devolve o mesmo estado; nenhum dado sai do navegador além das chamadas à API de IA.
+**Aceite:** exportar, apagar e importar devolve o mesmo estado (a chave da API não vai para o arquivo exportado, por segurança); nenhum dado sai do navegador além das chamadas à API de IA.
 
 ### R10. Interface
 Interface em português do Brasil, conteúdo de prática em inglês, layout que funciona em tela de celular (a partir de 360 px de largura).
