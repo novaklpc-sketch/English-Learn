@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { advanceTrack, defaultState, loadState, saveState } from "./lib/state";
-import { today } from "./lib/dates";
-import type { AppState, ChatTurn, Feedback } from "./lib/types";
+import { advanceTrack, defaultState, loadState, saveState } from "../lib/state";
+import { today } from "../lib/dates";
+import type { AppState, ChatTurn, Feedback } from "../lib/types";
 
 export type BlockId = "input" | "conversa" | "pronuncia" | "revisao" | "caderno";
 export type BlockStatus = "pending" | "running" | "paused" | "done" | "skipped";
@@ -15,11 +15,11 @@ export interface BlockDef {
 }
 
 export const BLOCKS: BlockDef[] = [
-  { id: "input", title: "Input", share: 15 / 60, route: "#/trilha", description: "Ouça ou assista conteúdo de trabalho no seu nível, sem legenda em português." },
+  { id: "input", title: "Ouvir", share: 15 / 60, route: "#/trilha", description: "Conteúdo de trabalho no seu nível, sem legenda em português." },
   { id: "conversa", title: "Conversa com IA", share: 20 / 60, route: "#/conversa", description: "Role-play da tarefa da semana, por voz, com feedback no fim." },
-  { id: "pronuncia", title: "Pronúncia e shadowing", share: 10 / 60, route: "#/pronuncia", description: "Repita frases junto com o áudio e treine o som da semana." },
-  { id: "revisao", title: "Revisão espaçada", share: 10 / 60, route: "#/revisao", description: "Revise os cartões que vencem hoje." },
-  { id: "caderno", title: "Caderno de erros", share: 5 / 60, route: "#/revisao?tab=caderno", description: "Confira os erros de hoje e crie cartões para eles." },
+  { id: "pronuncia", title: "Pronúncia", share: 10 / 60, route: "#/pronuncia", description: "Repita frases junto com o áudio e treine o som da semana." },
+  { id: "revisao", title: "Revisão", share: 10 / 60, route: "#/revisao", description: "Cartões que vencem hoje." },
+  { id: "caderno", title: "Caderno de erros", share: 5 / 60, route: "#/revisao?tab=caderno", description: "Erros de hoje viram cartões." },
 ];
 
 export interface SessionRun {

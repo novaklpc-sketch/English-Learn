@@ -19,7 +19,7 @@ export function defaultState(now = today()): AppState {
       phase: null,
       diagnosedAt: null,
     },
-    settings: { apiKey: "", model: DEFAULT_MODEL, voiceURI: "", speechRate: 1, dailyMinutes: 60 },
+    settings: { apiKey: "", theme: "auto", model: DEFAULT_MODEL, voiceURI: "", speechRate: 1, dailyMinutes: 60 },
     track: { phase: 1, taskIndex: 0, taskStartedAt: now },
     cards: [],
     reviews: [],

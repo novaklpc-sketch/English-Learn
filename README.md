@@ -7,21 +7,35 @@ Plano estruturado e app web para aprender inglês com foco em conversação para
 1. [Pesquisa](docs/01-pesquisa.md): o que as evidências dizem sobre aprender a falar inglês.
 2. [Plano de estudos](docs/02-plano-de-estudos.md): diagnóstico, rotina de 1 hora por dia, fases até B2 e C1, prompts para conversar com IA.
 3. [Especificação do app](docs/03-especificacao-app.md): requisitos e critérios de aceite do app.
+4. [Design system](docs/04-design-system.md): cores, tipografia, componentes e regras de uso.
 
 ## O app
 
 App web (PWA) que roda no navegador do celular e do computador, sem servidor próprio.
 
+A navegação fica numa barra de abas embaixo: **Hoje**, **Conversa**, **Revisão**, **Pronúncia** e **Mais**.
+
 | Tela | O que faz |
 |---|---|
-| Hoje | Sessão do dia em 5 blocos com cronômetro, tarefa da semana, sequência de dias |
-| Diagnóstico | Nota do EF SET + gravação de 2 minutos avaliada pela IA; define a fase de entrada |
-| Conversa | Role-play por voz com a IA; feedback que pede autocorreção antes de mostrar a resposta |
+| Hoje | Tarefa da semana e sessão do dia em 5 etapas com cronômetro |
+| Conversa | Role-play por voz com a IA; feedback de um erro por vez, com autocorreção antes da resposta |
 | Revisão | Flashcards com revisão espaçada e caderno de erros |
 | Pronúncia | 7 sons difíceis para brasileiros, pares mínimos e shadowing com comparação palavra a palavra |
-| Progresso | Minutos e revisões por semana, monólogo de 3 minutos com palavras por minuto e pausas longas |
-| Trilha | As 37 tarefas das 3 fases; troca manual de fase ou tarefa |
-| Config. | Chave da API, modelo, voz, tempo diário, exportar, importar e apagar dados |
+| Mais > Progresso | Minutos e revisões por semana, monólogo de 3 minutos com palavras por minuto e pausas longas |
+| Mais > Trilha | As 37 tarefas das 3 fases; troca manual de fase ou tarefa |
+| Mais > Diagnóstico | Nota do EF SET e gravação de 2 minutos avaliada pela IA; define a fase de entrada |
+| Mais > Configurações | Chave da API, modelo, tema, voz, tempo diário, exportar, importar e apagar dados |
+| Mais > Design system | Tokens e componentes do app, ao vivo |
+
+### Estrutura do código
+
+| Pasta | Conteúdo |
+|---|---|
+| `src/app/` | Rotas, estado global e ganchos |
+| `src/ui/` | Design system: tokens, estilos e componentes reutilizáveis |
+| `src/features/` | Uma pasta por tela |
+| `src/lib/` | Lógica sem interface: IA, revisão espaçada, métricas, voz, dados |
+| `src/data/` | Tarefas da trilha e sons de pronúncia |
 
 ### Requisitos
 

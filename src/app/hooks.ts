@@ -1,5 +1,5 @@
-import { phaseById, tasksForPhase, type Phase, type Task } from "./data/tasks";
-import { rateForPhase } from "./lib/speech";
+import { phaseById, tasksForPhase, type Phase, type Task } from "../data/tasks";
+import { rateForPhase } from "../lib/speech";
 import { useStore } from "./store";
 
 export function useCurrentTask(): { task: Task; phase: Phase; level: string; rate: number } {

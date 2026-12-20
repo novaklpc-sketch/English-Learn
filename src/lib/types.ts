@@ -20,8 +20,11 @@ export interface Profile {
   diagnosedAt: string | null;
 }
 
+export type Theme = "auto" | "light" | "dark";
+
 export interface Settings {
   apiKey: string;
+  theme: Theme;
   model: string;
   voiceURI: string;
   speechRate: number;

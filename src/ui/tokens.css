@@ -1,0 +1,140 @@
+/*
+ * Tokens do design system English-Learn.
+ * Cores com papel fixo: ação (azul), certo (verde), dica (âmbar), erro (vermelho).
+ * Todo texto sobre fundo atende ao contraste AA (4,5:1) nos dois modos.
+ */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("./fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("./fonts/newsreader.woff2") format("woff2");
+}
+
+:root {
+  /* Tipografia: interface em português na sans; inglês praticado na serifa */
+  --font-ui: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-en: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --text-xs: 0.75rem;   /* 12 */
+  --text-sm: 0.875rem;  /* 14 */
+  --text-md: 1rem;      /* 16 */
+  --text-lg: 1.1875rem; /* 19 */
+  --text-xl: 1.5rem;    /* 24 */
+  --text-2xl: 2rem;     /* 32 */
+
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --leading-tight: 1.2;
+  --leading-body: 1.5;
+  --leading-en: 1.4;
+
+  /* Espaçamento, base 4 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Raios por hierarquia */
+  --radius-sm: 8px;    /* elementos pequenos */
+  --radius-md: 14px;   /* campos e avisos */
+  --radius-lg: 22px;   /* cards */
+  --radius-pill: 999px; /* botões e selos */
+
+  --touch: 44px; /* alvo mínimo de toque */
+  --content-max: 640px;
+  --tabbar-height: 64px;
+
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ---------- Modo claro ---------- */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --surface-2: #e9eef5;
+  --line: #d8e0ea;
+  --text: #13233a;
+  --text-2: #55657c;
+  --brand: #1f4e79;
+  --action: #2759b8;
+  --action-ink: #ffffff;
+  --action-soft: #e3ecfb;
+  --correct: #1d7a50;
+  --correct-soft: #e2f3ea;
+  --hint: #8a5a00;
+  --hint-soft: #fff1cf;
+  --danger: #b3261e;
+  --danger-soft: #fdecea;
+  --chart: #257de0;
+  --tab-bg: rgba(255, 255, 255, 0.92);
+  --shadow: 0 1px 2px rgba(19, 35, 58, 0.06), 0 4px 16px rgba(19, 35, 58, 0.06);
+  --focus: 0 0 0 3px rgba(39, 89, 184, 0.45);
+}
+
+/* ---------- Modo escuro ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0d1624;
+    --surface: #152236;
+    --surface-2: #1e2d44;
+    --line: #2a3b55;
+    --text: #e7edf6;
+    --text-2: #9daac0;
+    --brand: #8db6e8;
+    --action: #6e9bef;
+    --action-ink: #0d1624;
+    --action-soft: #1d2f4f;
+    --correct: #5cc896;
+    --correct-soft: #163628;
+    --hint: #f0c060;
+    --hint-soft: #352a12;
+    --danger: #f2847c;
+    --danger-soft: #3a1a18;
+    --chart: #338ced;
+    --tab-bg: rgba(21, 34, 54, 0.94);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --focus: 0 0 0 3px rgba(110, 155, 239, 0.55);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1624;
+  --surface: #152236;
+  --surface-2: #1e2d44;
+  --line: #2a3b55;
+  --text: #e7edf6;
+  --text-2: #9daac0;
+  --brand: #8db6e8;
+  --action: #6e9bef;
+  --action-ink: #0d1624;
+  --action-soft: #1d2f4f;
+  --correct: #5cc896;
+  --correct-soft: #163628;
+  --hint: #f0c060;
+  --hint-soft: #352a12;
+  --danger: #f2847c;
+  --danger-soft: #3a1a18;
+  --chart: #338ced;
+  --tab-bg: rgba(21, 34, 54, 0.94);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --focus: 0 0 0 3px rgba(110, 155, 239, 0.55);
+}
