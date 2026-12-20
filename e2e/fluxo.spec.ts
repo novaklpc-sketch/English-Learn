@@ -98,8 +98,9 @@ test("diagnóstico, sessão diária, conversa com feedback e cartão", async ({ 
   await page.getByRole("button", { name: "Aplicar e começar" }).click();
 
   // R2: sessão diária
-  await expect(page.getByRole("heading", { name: /Tarefa da semana: Apresentar-se/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Apresentar-se" })).toBeVisible();
   const conversa = page.getByTestId("block-conversa");
+  await conversa.getByRole("button", { name: /Conversa com IA/ }).click();
   await conversa.getByRole("button", { name: "Iniciar" }).click();
   await expect(conversa).toContainText("Em andamento");
   await page.waitForTimeout(2100);
@@ -109,6 +110,7 @@ test("diagnóstico, sessão diária, conversa com feedback e cartão", async ({ 
   await conversa.getByRole("button", { name: "Continuar" }).click();
   await conversa.getByRole("button", { name: "Concluir" }).click();
   await expect(conversa).toContainText("Concluído");
+  await page.getByTestId("block-pronuncia").getByRole("button", { name: /Pronúncia/ }).click();
   await page.getByTestId("block-pronuncia").getByRole("button", { name: "Pular" }).click();
   await expect(page.getByTestId("block-pronuncia")).toContainText("Pulado");
   await page.getByRole("button", { name: "Concluir sessão" }).click();
@@ -118,6 +120,7 @@ test("diagnóstico, sessão diária, conversa com feedback e cartão", async ({ 
   await page.goto("/#/conversa");
   await page.getByRole("button", { name: "Começar conversa" }).click();
   await expect(page.getByTestId("turn-assistant").first()).toContainText("Are you new here?");
+  await page.getByRole("button", { name: "Digitar" }).click();
   await page.getByLabel("Sua resposta").fill("Yes, I have 30 years and I work with marketing.");
   await page.getByRole("button", { name: "Enviar" }).click();
   await expect(page.getByTestId("turn-assistant").nth(1)).toContainText("What do you do in your team?");
@@ -136,7 +139,7 @@ test("diagnóstico, sessão diária, conversa com feedback e cartão", async ({ 
   await err.getByLabel("Tente corrigir você mesmo:").fill("I'm 30 years old.");
   await err.getByRole("button", { name: "Verificar" }).click();
   await expect(err).toContainText("Exatamente isso!");
-  await expect(err).toContainText("✔ I'm 30 years old");
+  await expect(err).toContainText("I'm 30 years old");
   await err.getByRole("button", { name: "Criar cartão" }).click();
   await expect(err.getByRole("button", { name: "Cartão criado" })).toBeDisabled();
 
@@ -184,7 +187,7 @@ test("trilha: trocar de fase muda as tarefas", async ({ page }) => {
 
 test.describe("celular de 360 px", () => {
   test.use({ viewport: { width: 360, height: 740 } });
-  for (const path of ["/", "/diagnostico", "/conversa", "/revisao", "/revisao?tab=caderno", "/pronuncia", "/progresso", "/trilha", "/config"]) {
+  for (const path of ["/", "/diagnostico", "/conversa", "/revisao", "/revisao?tab=caderno", "/pronuncia", "/mais", "/progresso", "/trilha", "/config", "/design"]) {
     test(`sem rolagem horizontal em ${path}`, async ({ page }) => {
       await page.goto(`/#${path}`);
       await page.waitForLoadState("networkidle");
@@ -264,7 +267,7 @@ test("nenhum dado sai do navegador além das chamadas à API de IA", async ({ pa
     if (host !== "localhost:4173") external.add(host);
   });
   await setup(page);
-  for (const path of ["/", "/diagnostico", "/revisao", "/pronuncia", "/progresso", "/trilha", "/config"]) {
+  for (const path of ["/", "/diagnostico", "/revisao", "/pronuncia", "/mais", "/progresso", "/trilha", "/config", "/design"]) {
     await page.goto(`/#${path}`);
     await page.waitForLoadState("networkidle");
   }
@@ -272,4 +275,35 @@ test("nenhum dado sai do navegador além das chamadas à API de IA", async ({ pa
   await page.getByRole("button", { name: "Começar conversa" }).click();
   await expect(page.getByTestId("turn-assistant").first()).toBeVisible();
   expect([...external]).toEqual(["api.anthropic.com"]);
+});
+
+test("barra de abas: Mais leva às telas secundárias e marca a aba ativa", async ({ page }) => {
+  await page.goto("/#/");
+  const nav = page.getByRole("navigation", { name: "Principal" });
+  await expect(nav.getByRole("link")).toHaveCount(5);
+  await nav.getByRole("link", { name: "Mais" }).click();
+  await page.getByRole("link", { name: /Progresso/ }).click();
+  await expect(page.getByRole("heading", { name: "Progresso" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Mais" })).toHaveAttribute("aria-current", "page");
+  await page.getByRole("link", { name: "Voltar" }).click();
+  await expect(page.getByRole("heading", { name: "Mais" })).toBeVisible();
+});
+
+test("tema escuro escolhido em Configurações muda as cores", async ({ page }) => {
+  await page.goto("/#/config");
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.getByRole("tab", { name: "Claro" }).click();
+  expect(await bg()).toBe("rgb(243, 246, 250)");
+  await page.getByRole("tab", { name: "Escuro" }).click();
+  expect(await bg()).toBe("rgb(13, 22, 36)");
+  await page.reload();
+  expect(await bg()).toBe("rgb(13, 22, 36)");
+});
+
+test.describe("modo escuro do sistema", () => {
+  test.use({ colorScheme: "dark" });
+  test("tema automático segue o sistema", async ({ page }) => {
+    await page.goto("/#/");
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(13, 22, 36)");
+  });
 });
