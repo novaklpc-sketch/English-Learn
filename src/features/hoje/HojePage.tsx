@@ -42,7 +42,7 @@ export default function HojePage() {
     <div className="screen">
       <LargeTitle
         title="Hoje"
-        subtitle={`${date.charAt(0).toUpperCase()}${date.slice(1)}. ${days === 1 ? "1 dia seguido" : `${days} dias seguidos`}.`}
+        subtitle={`${date.charAt(0).toUpperCase()}${date.slice(1)}.${days > 0 ? ` ${days === 1 ? "1 dia seguido" : `${days} dias seguidos`}.` : ""}`}
       />
 
       {!state.profile.diagnosedAt && (
