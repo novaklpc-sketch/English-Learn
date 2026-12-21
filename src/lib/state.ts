@@ -1,4 +1,4 @@
-import { get, set, del } from "idb-keyval";
+import { clear, get, set } from "idb-keyval";
 import { DEFAULT_MODEL } from "./models";
 import { addDays, daysBetween, today } from "./dates";
 import { tasksForPhase } from "../data/tasks";
@@ -82,8 +82,12 @@ export async function saveState(state: AppState): Promise<void> {
   await set(KEY, state);
 }
 
+/** Apaga tudo o que o app guarda neste aparelho: dados, letras, acesso ao Spotify, conversa e sessão. */
 export async function clearState(): Promise<void> {
-  await del(KEY);
+  await clear();
+  for (const storage of [localStorage, sessionStorage]) {
+    for (const k of Object.keys(storage)) if (k.startsWith("english-learn")) storage.removeItem(k);
+  }
 }
 
 /** Exporta tudo, menos a chave da API (um arquivo exportado não deve carregar segredos). */

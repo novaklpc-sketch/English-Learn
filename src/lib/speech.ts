@@ -97,14 +97,24 @@ export function listen(opts: ListenOptions): Listener {
       }
       opts.onEnd(finalText, times);
     };
-    rec.start();
+    try {
+      rec.start();
+    } catch {
+      // alguns navegadores (Safari no iPhone) recusam reiniciar a escuta sem um toque
+      stopped = true;
+      opts.onEnd(finalText, times);
+    }
   };
 
   start();
   return {
     stop() {
       stopped = true;
-      rec.stop();
+      try {
+        rec.stop();
+      } catch {
+        // a escuta já tinha terminado
+      }
     },
   };
 }
@@ -112,6 +122,21 @@ export function listen(opts: ListenOptions): Listener {
 export function englishVoices(): SpeechSynthesisVoice[] {
   if (!canSpeak()) return [];
   return window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("en"));
+}
+
+let primed = false;
+
+/**
+ * No iPhone, o Safari só deixa o app falar depois de uma primeira fala iniciada por um toque.
+ * Chamar dentro do toque do usuário (por exemplo, em "Começar conversa") libera as falas seguintes,
+ * que chegam depois da resposta da IA.
+ */
+export function primeSpeech(): void {
+  if (primed || !canSpeak()) return;
+  primed = true;
+  const u = new SpeechSynthesisUtterance(" ");
+  u.volume = 0;
+  window.speechSynthesis.speak(u);
 }
 
 export function speak(text: string, voiceURI: string, rate: number): Promise<void> {

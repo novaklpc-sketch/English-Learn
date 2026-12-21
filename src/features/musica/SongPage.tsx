@@ -53,10 +53,23 @@ function SongView({ song }: { song: Song }) {
     };
   }, [song]);
 
-  // O tempo nesta tela conta para a etapa Ouvir da sessão do dia.
+  // O tempo nesta tela conta para a etapa Ouvir da sessão do dia. Ele é somado ao sair da
+  // tela e também quando o app vai para segundo plano, porque o iPhone pode fechá-lo depois.
   useEffect(() => {
-    const start = openedAt.current;
-    return () => addPractice("input", (Date.now() - start) / 1000);
+    const flush = () => {
+      const t = Date.now();
+      if (openedAt.current) addPractice("input", (t - openedAt.current) / 1000);
+      openedAt.current = document.visibilityState === "visible" ? t : 0;
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") flush();
+      else if (!openedAt.current) openedAt.current = Date.now();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      flush();
+    };
   }, [addPractice]);
 
   const log = (exercise: MusicExercise, score: number) => {

@@ -9,10 +9,11 @@ import { Button, Callout, Card, CardHead, Field, Segmented, TopBar } from "../..
 import SpotifyCard from "./SpotifyCard";
 
 export default function ConfigPage() {
-  const { state, update, replace } = useStore();
+  const { state, update, replace, resetSession, setChat } = useStore();
   const s = state.settings;
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(englishVoices());
   const [msg, setMsg] = useState("");
+  const [resetKey, setResetKey] = useState(0);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -47,6 +48,9 @@ export default function ConfigPage() {
     if (!window.confirm("Apagar todos os dados do app neste aparelho, inclusive a chave da API? Não dá para desfazer.")) return;
     await clearState();
     replace(defaultState());
+    resetSession();
+    setChat(null);
+    setResetKey((k) => k + 1);
     setMsg("Todos os dados foram apagados.");
   };
 
@@ -70,7 +74,7 @@ export default function ConfigPage() {
         </Field>
       </Card>
 
-      <SpotifyCard clientId={s.spotifyClientId} onClientId={(v) => set("spotifyClientId", v.trim())} />
+      <SpotifyCard key={resetKey} clientId={s.spotifyClientId} onClientId={(v) => set("spotifyClientId", v.trim())} />
 
       <Card>
         <CardHead title="Aparência e rotina" />

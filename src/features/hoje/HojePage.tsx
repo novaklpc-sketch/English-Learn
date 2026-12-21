@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useCurrentTask } from "../../app/hooks";
 import { BLOCKS, useStore, type BlockDef, type BlockStatus } from "../../app/store";
 import { streak } from "../../lib/progress";
+import { elapsedOf, totalElapsed } from "../../lib/session";
 import { dueCards } from "../../lib/srs";
 import { Button, Callout, Card, CardHead, Chip, En, Icon, LargeTitle, LinkButton, Segments } from "../../ui";
 
@@ -24,12 +25,12 @@ function today(): string {
 }
 
 export default function HojePage() {
-  const { state, run, finishSession, resetSession } = useStore();
+  const { state, run, now, finishSession, resetSession } = useStore();
   const { task, phase } = useCurrentTask();
   const due = dueCards(state.cards).length;
   const days = streak(state.sessions);
   const total = state.settings.dailyMinutes;
-  const spent = Object.values(run.elapsed).reduce((a, b) => a + b, 0);
+  const spent = totalElapsed(run, now);
   const date = today();
 
   const parts = BLOCKS.map((b) => {
@@ -92,7 +93,7 @@ export default function HojePage() {
 }
 
 function Step({ block, index, target, inputTip }: { block: BlockDef; index: number; target: number; inputTip?: string }) {
-  const { run, setBlock } = useStore();
+  const { run, now, setBlock } = useStore();
   const st = run.status[block.id];
   const active = st === "running" || st === "paused";
   const [open, setOpen] = useState(false);
@@ -107,7 +108,7 @@ function Step({ block, index, target, inputTip }: { block: BlockDef; index: numb
         <span className="step-text">
           <span className="step-name">{block.title}</span>
           <span className="step-meta">
-            <span className="step-status">{STATUS_LABEL[st]}</span>, {minutes(run.elapsed[block.id])} de {minutes(target)}
+            <span className="step-status">{STATUS_LABEL[st]}</span>, {minutes(elapsedOf(run, block.id, now))} de {minutes(target)}
           </span>
         </span>
         <Icon name="chev" size={20} />

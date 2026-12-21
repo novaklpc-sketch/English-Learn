@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCurrentTask } from "../../app/hooks";
 import { useStore } from "../../app/store";
 import { conversationSystemPrompt, friendlyError, getFeedback, streamReply } from "../../lib/ai";
-import { speak, stopSpeaking } from "../../lib/speech";
+import { primeSpeech, speak, stopSpeaking } from "../../lib/speech";
 import type { ChatTurn } from "../../lib/types";
 import { Button, Callout, Card, Disclosure, En, Icon, MicButton, TopBar } from "../../ui";
 import FeedbackView from "./FeedbackView";
@@ -47,6 +47,7 @@ export default function ConversaPage() {
   };
 
   const start = () => {
+    primeSpeech();
     setChat({ taskId: task.id, turns: [], feedback: null });
     void ask([]);
   };
@@ -54,6 +55,7 @@ export default function ConversaPage() {
   const send = (text: string) => {
     const t = text.trim();
     if (!t || busy) return;
+    primeSpeech();
     stopSpeaking();
     const history: ChatTurn[] = [...turns, { role: "user", text: t }];
     setChat({ taskId: task.id, turns: history, feedback: null });
@@ -192,7 +194,10 @@ export default function ConversaPage() {
               <MicButton
                 size="lg"
                 disabled={!!busy}
-                onStart={() => stopSpeaking()}
+                onStart={() => {
+                  primeSpeech();
+                  stopSpeaking();
+                }}
                 onInterim={setDraft}
                 onListeningChange={setListening}
                 onResult={(t) => (t ? send(t) : setDraft(""))}

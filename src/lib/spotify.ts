@@ -33,6 +33,8 @@ export class SpotifyError extends Error {
     message: string,
     public status: number,
     public reason?: string,
+    /** segundos sugeridos pelo Spotify antes de tentar de novo (respostas 429) */
+    public retryAfter?: number,
   ) {
     super(message);
   }
@@ -164,10 +166,24 @@ async function refresh(t: SpotifyTokens): Promise<SpotifyTokens> {
   return next;
 }
 
+// Uma renovação por vez: o Spotify troca o código de renovação a cada uso, então
+// dois pedidos simultâneos com o mesmo código fariam o segundo falhar e desconectar.
+let refreshing: Promise<SpotifyTokens> | null = null;
+
+function refreshOnce(t: SpotifyTokens): Promise<SpotifyTokens> {
+  if (!refreshing) {
+    refreshing = refresh(t).finally(() => {
+      refreshing = null;
+    });
+  }
+  return refreshing;
+}
+
 async function accessToken(): Promise<string> {
+  if (refreshing) return (await refreshing).accessToken;
   let t = loadTokens();
   if (!t) throw new SpotifyError("Conecte o Spotify em Configurações.", 401);
-  if (Date.now() >= t.expiresAt) t = await refresh(t);
+  if (Date.now() >= t.expiresAt) t = await refreshOnce(t);
   return t.accessToken;
 }
 
@@ -188,7 +204,8 @@ export async function api<T>(path: string, init: RequestInit = {}, retried = fal
   if (response.status === 401 && !retried) {
     const t = loadTokens();
     if (t) {
-      await refresh(t);
+      // outro pedido pode já ter renovado o acesso enquanto este estava a caminho
+      if (t.accessToken === token) await refreshOnce(t);
       return api<T>(path, init, true);
     }
   }
@@ -201,7 +218,8 @@ export async function api<T>(path: string, init: RequestInit = {}, retried = fal
     } catch {
       // corpo vazio
     }
-    throw new SpotifyError(MESSAGES[response.status] ?? `Erro do Spotify (${response.status}).`, response.status, reason);
+    const retryAfter = Number(response.headers.get("retry-after")) || undefined;
+    throw new SpotifyError(MESSAGES[response.status] ?? `Erro do Spotify (${response.status}).`, response.status, reason, retryAfter);
   }
   const text = await response.text();
   return text ? (JSON.parse(text) as T) : null;
