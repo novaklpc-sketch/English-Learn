@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { currentPlayback, loadTokens, pause, playTrack, resume, seek, SpotifyError, type Playback } from "../../lib/spotify";
 
 const POLL_MS = 1000;
+const IDLE_POLL_MS = 5000;
 const TICK_MS = 200;
 
 export interface PlaybackApi {
@@ -28,24 +29,37 @@ export function usePlayback(trackUri: string | undefined): PlaybackApi {
   const [error, setError] = useState("");
   const stopAt = useRef<number | null>(null);
 
+  const backoffUntil = useRef(0);
+  const playingRef = useRef(false);
+
   const poll = useCallback(async () => {
+    if (Date.now() < backoffUntil.current) return;
     try {
-      setPb(await currentPlayback());
+      const next = await currentPlayback();
+      playingRef.current = !!next?.isPlaying;
+      setPb(next);
       setError("");
     } catch (e) {
+      if (e instanceof SpotifyError && e.status === 429) backoffUntil.current = Date.now() + (e.retryAfter ?? 30) * 1000;
       setError(e instanceof Error ? e.message : String(e));
     }
   }, []);
 
+  // Consulta a cada 1 s com música tocando e a cada 5 s parada, só com a tela visível,
+  // para não gastar a cota de pedidos do Spotify.
   useEffect(() => {
     if (!connected) return;
-    void poll();
-    const p = setInterval(() => {
-      if (document.visibilityState === "visible") void poll();
-    }, POLL_MS);
+    let alive = true;
+    let timer: ReturnType<typeof setTimeout>;
+    const loop = async () => {
+      if (document.visibilityState === "visible") await poll();
+      if (alive) timer = setTimeout(loop, playingRef.current ? POLL_MS : IDLE_POLL_MS);
+    };
+    void loop();
     const t = setInterval(() => setNow(Date.now()), TICK_MS);
     return () => {
-      clearInterval(p);
+      alive = false;
+      clearTimeout(timer);
       clearInterval(t);
     };
   }, [connected, poll]);
@@ -86,6 +100,7 @@ export function usePlayback(trackUri: string | undefined): PlaybackApi {
         if (!trackUri) return;
         if (isThisTrack && fromSec === undefined) await resume();
         else await playTrack(trackUri, (fromSec ?? 0) * 1000);
+        playingRef.current = true;
         setPb((p) => (p ? { ...p, isPlaying: true, trackUri, progressMs: fromSec !== undefined ? fromSec * 1000 : p.progressMs, fetchedAt: Date.now() } : p));
       }),
     pause: () =>
@@ -110,6 +125,7 @@ export function usePlayback(trackUri: string | undefined): PlaybackApi {
         } else {
           await playTrack(trackUri, startSec * 1000);
         }
+        playingRef.current = true;
         setPb({ isPlaying: true, progressMs: startSec * 1000, trackUri, fetchedAt: Date.now() });
       }),
   };

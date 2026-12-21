@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { canRecognize, listen, type Listener } from "../lib/speech";
 import Icon from "./Icon";
 
@@ -19,6 +19,17 @@ export default function MicButton({ continuous, disabled, label = "Falar", size 
   const [on, setOn] = useState(false);
   const ref = useRef<Listener | null>(null);
 
+  const unmounted = useRef(false);
+
+  // Para de escutar se a tela fechar com o microfone ligado, sem entregar o que foi ouvido.
+  useEffect(
+    () => () => {
+      unmounted.current = true;
+      ref.current?.stop();
+    },
+    [],
+  );
+
   if (!canRecognize()) {
     return <p className="unsupported">O reconhecimento de fala não funciona neste navegador. Digite a resposta.</p>;
   }
@@ -37,12 +48,13 @@ export default function MicButton({ continuous, disabled, label = "Falar", size 
     onStart?.();
     ref.current = listen({
       continuous,
-      onUpdate: (finalText, interim) => onInterim?.(`${finalText} ${interim}`.trim()),
+      onUpdate: (finalText, interim) => !unmounted.current && onInterim?.(`${finalText} ${interim}`.trim()),
       onEnd: (finalText, times) => {
+        if (unmounted.current) return;
         set(false);
         onResult(finalText, times);
       },
-      onError: (m) => onError?.(m),
+      onError: (m) => !unmounted.current && onError?.(m),
     });
   };
 
