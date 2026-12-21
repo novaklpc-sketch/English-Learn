@@ -16,7 +16,7 @@ const COLORS: { token: string; name: string; role: string }[] = [
   { token: "chart", name: "Gráfico", role: "Barras dos gráficos" },
 ];
 
-const ICONS: IconName[] = ["home", "chat", "cards", "wave", "more", "mic", "play", "bulb", "check", "x", "alert", "chart", "route", "target", "gear", "palette", "keyboard", "send", "flame", "plus", "trash", "download", "upload"];
+const ICONS: IconName[] = ["home", "chat", "cards", "wave", "more", "mic", "play", "pause", "music", "link", "bulb", "check", "x", "alert", "chart", "route", "target", "gear", "palette", "keyboard", "send", "flame", "plus", "trash", "download", "upload"];
 
 function useTokenValues(): Record<string, string> {
   const [values, setValues] = useState<Record<string, string>>({});

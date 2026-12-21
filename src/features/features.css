@@ -566,3 +566,222 @@
     flex: 1;
   }
 }
+
+/* ---------- Música ---------- */
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chip-btn {
+  border: 0;
+  min-height: 36px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.song-list .song-item {
+  width: 100%;
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.cover {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  color: var(--text-2);
+}
+.cover.lg {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+}
+.song-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.song-text .list-item-title,
+.song-text .list-item-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.song-head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.player-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+.skip-label {
+  font-weight: var(--weight-bold);
+  font-size: var(--text-sm);
+}
+.player-status {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.lyrics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lyric {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-md);
+  padding: 2px var(--space-2);
+  transition: background var(--duration-base) var(--ease);
+}
+.lyric.now {
+  background: var(--action-soft);
+}
+.lyric.now .lyric-text,
+.lyric.now .gap-line {
+  color: var(--text);
+  font-weight: 500;
+}
+.lyric.selected {
+  box-shadow: inset 3px 0 0 var(--action);
+  background: var(--surface-2);
+}
+.lyric-text {
+  flex: 1;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: var(--space-2) 0;
+  font-family: var(--font-en);
+  font-size: var(--text-lg);
+  line-height: var(--leading-en);
+  color: var(--text-2);
+  cursor: pointer;
+  min-height: var(--touch);
+}
+.card .lyrics {
+  margin-top: var(--space-3);
+}
+.lyric-seek {
+  width: 36px;
+  min-height: 36px;
+  color: var(--text-2);
+}
+.lyrics-credit {
+  text-align: center;
+}
+.toggle {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  font-size: var(--text-sm);
+  color: var(--text-2);
+}
+.toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--action);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+.gap-line {
+  flex: 1;
+  font-family: var(--font-en);
+  font-size: var(--text-lg);
+  line-height: 2;
+  color: var(--text-2);
+  padding: var(--space-1) 0;
+  white-space: pre-wrap;
+}
+.gap-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.gap-input {
+  font-family: var(--font-en);
+  font-size: var(--text-md);
+  color: var(--text);
+  background: var(--bg);
+  border: 0;
+  border-bottom: 2px solid var(--action);
+  border-radius: 6px 6px 0 0;
+  padding: 2px 6px;
+  max-width: 9.5em;
+  min-height: 34px;
+}
+.gap-input:focus {
+  outline: none;
+  background: var(--action-soft);
+}
+.gap-input.ok {
+  border-color: var(--correct);
+  background: var(--correct-soft);
+  color: var(--correct);
+}
+.gap-input.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  text-decoration: line-through;
+}
+.gap-answer {
+  font-weight: 600;
+  color: var(--correct);
+}
+.line-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+.explain-item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--line);
+}
+.explain-item:first-child {
+  border-top: 0;
+}
+.explain-item .chip {
+  margin: 4px 0;
+}
+.code {
+  font-family: ui-monospace, monospace;
+  font-size: var(--text-sm);
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 6px;
+  word-break: break-all;
+}

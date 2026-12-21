@@ -8,6 +8,7 @@ Plano estruturado e app web para aprender inglês com foco em conversação para
 2. [Plano de estudos](docs/02-plano-de-estudos.md): diagnóstico, rotina de 1 hora por dia, fases até B2 e C1, prompts para conversar com IA.
 3. [Especificação do app](docs/03-especificacao-app.md): requisitos e critérios de aceite do app.
 4. [Design system](docs/04-design-system.md): cores, tipografia, componentes e regras de uso.
+5. [Trilha de música](docs/05-especificacao-musica.md): listening com músicas e Spotify.
 
 ## O app
 
@@ -21,6 +22,7 @@ A navegação fica numa barra de abas embaixo: **Hoje**, **Conversa**, **Revisã
 | Conversa | Role-play por voz com a IA; feedback de um erro por vez, com autocorreção antes da resposta |
 | Revisão | Flashcards com revisão espaçada e caderno de erros |
 | Pronúncia | 7 sons difíceis para brasileiros, pares mínimos e shadowing com comparação palavra a palavra |
+| Mais > Música | Músicas do Spotify (mais ouvidas, curtidas, playlists) ou buscadas pela letra; letra sincronizada, lacunas, ditado, cantar junto e explicação de trechos com IA |
 | Mais > Progresso | Minutos e revisões por semana, monólogo de 3 minutos com palavras por minuto e pausas longas |
 | Mais > Trilha | As 37 tarefas das 3 fases; troca manual de fase ou tarefa |
 | Mais > Diagnóstico | Nota do EF SET e gravação de 2 minutos avaliada pela IA; define a fase de entrada |
@@ -71,6 +73,10 @@ O workflow `.github/workflows/pages.yml` roda os testes, gera o build e publica 
 
 No celular, abra o endereço no Chrome e use **Adicionar à tela inicial** para instalar o app.
 
+### Conectar o Spotify (opcional)
+
+Precisa de Spotify Premium. Em [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard), crie um app com Web API e registre como Redirect URI o endereço do app (por exemplo `https://novaklpc-sketch.github.io/English-Learn/`). Copie o Client ID para **Mais > Configurações > Spotify** e toque em **Conectar Spotify**. O passo a passo também aparece no app.
+
 ### Testes
 
 ```bash
@@ -80,7 +86,8 @@ npm run build && npm run e2e   # fluxo completo no navegador, com a API simulada
 
 ### Privacidade e custos
 
-- Os dados ficam no navegador (IndexedDB). Nada vai para um servidor além das chamadas à API da Anthropic.
+- Os dados ficam no navegador (IndexedDB). O app só conversa com a API da Anthropic, com o Spotify (se você conectar) e com o LRCLIB, de onde vêm as letras.
+- As letras ficam guardadas só no aparelho, para estudo pessoal, e não entram no backup. O acesso ao Spotify também fica só no aparelho e sai com o botão Desconectar.
 - A chave da API fica guardada só no navegador. O arquivo exportado não leva a chave.
 - O padrão é o Claude Opus 5.5. Em Config. dá para trocar por Sonnet 5.5 ou Haiku 5.5, que custam menos.
 - O reconhecimento de fala do Chrome pode enviar o áudio para o serviço de fala do Google. Isso depende do navegador, não do app.

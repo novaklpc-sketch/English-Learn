@@ -27,6 +27,12 @@ const ICONS: Record<string, ReactElement> = {
   ),
   stop: <rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" />,
   play: <path d="M8 5.5v13l10-6.5z" fill="currentColor" />,
+  pause: (
+    <g fill="currentColor">
+      <rect x="7" y="5.5" width="3.5" height="13" rx="1" />
+      <rect x="13.5" y="5.5" width="3.5" height="13" rx="1" />
+    </g>
+  ),
   bulb: <path {...stroke} d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" />,
   check: <path {...stroke} strokeWidth={2.2} d="m5 12.5 4.5 4.5L19 7.5" />,
   x: <path {...stroke} strokeWidth={2} d="M6 6l12 12M18 6 6 18" />,
@@ -79,6 +85,14 @@ const ICONS: Record<string, ReactElement> = {
   trash: <path {...stroke} d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />,
   download: <path {...stroke} d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" />,
   upload: <path {...stroke} d="M12 20V9m0 0-4 4m4-4 4 4M5 4h14" />,
+  music: (
+    <g {...stroke}>
+      <path d="M9 18V6l11-2v12" />
+      <circle cx="6.5" cy="18" r="2.5" />
+      <circle cx="17.5" cy="16" r="2.5" />
+    </g>
+  ),
+  link: <path {...stroke} d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />,
   ear: <path {...stroke} d="M8 18c1 2 4 2 5 0 .7-1.5 2-2 3-3.5A6 6 0 1 0 6 9" />,
 };
 

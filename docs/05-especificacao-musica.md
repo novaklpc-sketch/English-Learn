@@ -1,6 +1,6 @@
 # Especificação: trilha de listening com música
 
-**Status:** proposta, aguardando aprovação antes da construção.
+**Status:** implementado. O teste com o Spotify real no iPhone depende do app criado no painel do Spotify (seção 5).
 **Objetivo:** praticar escuta com músicas que você escolhe, inclusive do seu Spotify, com exercícios sincronizados à letra.
 
 ## 1. Fatos verificados que orientam o desenho

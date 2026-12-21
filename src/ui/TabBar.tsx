@@ -9,7 +9,7 @@ const TABS: { path: string; label: string; icon: IconName }[] = [
 ];
 
 /** Telas que ficam dentro da aba Mais. */
-const MAIS = ["/mais", "/progresso", "/trilha", "/diagnostico", "/config", "/design"];
+const MAIS = ["/mais", "/progresso", "/trilha", "/diagnostico", "/config", "/design", "/musica", "/musica/tocar"];
 
 export function activeTab(path: string): string {
   return MAIS.includes(path) ? "/mais" : TABS.some((t) => t.path === path) ? path : "/";
