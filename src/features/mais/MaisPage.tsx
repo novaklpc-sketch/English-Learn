@@ -11,6 +11,7 @@ export default function MaisPage() {
     <div className="screen">
       <LargeTitle title="Mais" subtitle={`${phase.name}.${level ? ` Nível de entrada ${level}.` : ""}`} />
       <ListGroup>
+        <ListItem href="#/musica" icon="music" title="Música" description="Listening com as suas músicas e o Spotify" />
         <ListItem href="#/progresso" icon="chart" title="Progresso" description="Minutos, revisões e monólogo semanal" />
         <ListItem href="#/trilha" icon="route" title="Trilha" description="37 tarefas em 3 fases" />
         <ListItem href="#/diagnostico" icon="target" title="Diagnóstico" description="Refaça a cada 3 meses" />

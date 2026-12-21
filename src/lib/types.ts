@@ -25,6 +25,7 @@ export type Theme = "auto" | "light" | "dark";
 export interface Settings {
   apiKey: string;
   theme: Theme;
+  spotifyClientId: string;
   model: string;
   voiceURI: string;
   speechRate: number;
@@ -76,6 +77,32 @@ export interface TrackState {
   taskStartedAt: string;
 }
 
+export interface Song {
+  id: string; // "sp:<id do Spotify>" ou "lr:<id do LRCLIB>"
+  spotifyUri?: string;
+  title: string;
+  artist: string;
+  album: string;
+  durationSec: number;
+  image: string;
+  source: "spotify" | "manual";
+}
+
+export type MusicExercise = "lacunas" | "ditado" | "cantar";
+
+export interface MusicLog {
+  songId: string;
+  date: string; // YYYY-MM-DD
+  exercise: MusicExercise;
+  score: number; // 0 a 1
+  minutes: number;
+}
+
+export interface MusicState {
+  recent: Song[]; // músicas abertas, mais recente primeiro (sem letra)
+  logs: MusicLog[];
+}
+
 export interface AppState {
   version: 1;
   profile: Profile;
@@ -85,6 +112,7 @@ export interface AppState {
   reviews: ReviewLog[];
   sessions: SessionLog[];
   monologues: Monologue[];
+  music: MusicState;
 }
 
 export interface ChatTurn {

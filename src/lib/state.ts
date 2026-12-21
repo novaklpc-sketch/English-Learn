@@ -19,12 +19,13 @@ export function defaultState(now = today()): AppState {
       phase: null,
       diagnosedAt: null,
     },
-    settings: { apiKey: "", theme: "auto", model: DEFAULT_MODEL, voiceURI: "", speechRate: 1, dailyMinutes: 60 },
+    settings: { apiKey: "", theme: "auto", spotifyClientId: "", model: DEFAULT_MODEL, voiceURI: "", speechRate: 1, dailyMinutes: 60 },
     track: { phase: 1, taskIndex: 0, taskStartedAt: now },
     cards: [],
     reviews: [],
     sessions: [],
     monologues: [],
+    music: { recent: [], logs: [] },
   };
 }
 
@@ -68,6 +69,7 @@ function merge(loaded: Partial<AppState>): AppState {
     profile: { ...base.profile, ...loaded.profile },
     settings: { ...base.settings, ...loaded.settings },
     track: { ...base.track, ...loaded.track },
+    music: { ...base.music, ...loaded.music },
   };
 }
 

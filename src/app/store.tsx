@@ -15,7 +15,7 @@ export interface BlockDef {
 }
 
 export const BLOCKS: BlockDef[] = [
-  { id: "input", title: "Ouvir", share: 15 / 60, route: "#/trilha", description: "Conteúdo de trabalho no seu nível, sem legenda em português." },
+  { id: "input", title: "Ouvir", share: 15 / 60, route: "#/musica", description: "Música com letra ou conteúdo de trabalho no seu nível, sem legenda em português." },
   { id: "conversa", title: "Conversa com IA", share: 20 / 60, route: "#/conversa", description: "Role-play da tarefa da semana, por voz, com feedback no fim." },
   { id: "pronuncia", title: "Pronúncia", share: 10 / 60, route: "#/pronuncia", description: "Repita frases junto com o áudio e treine o som da semana." },
   { id: "revisao", title: "Revisão", share: 10 / 60, route: "#/revisao", description: "Cartões que vencem hoje." },
@@ -54,6 +54,8 @@ interface Store {
   setBlock: (id: BlockId, status: BlockStatus) => void;
   finishSession: () => void;
   resetSession: () => void;
+  /** Soma tempo de prática feito fora do cronômetro (por exemplo, na tela Música). */
+  addPractice: (id: BlockId, seconds: number) => void;
   chat: ChatSession | null;
   setChat: (c: ChatSession | null) => void;
 }
@@ -120,9 +122,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const resetSession = useCallback(() => setRun(newRun()), []);
 
+  const addPractice = useCallback((id: BlockId, seconds: number) => {
+    if (seconds <= 0) return;
+    setRun((r) => {
+      if (r.finished) return r;
+      const status = { ...r.status };
+      if (status[id] === "pending") status[id] = "paused";
+      return { ...r, status, elapsed: { ...r.elapsed, [id]: r.elapsed[id] + Math.round(seconds) } };
+    });
+  }, []);
+
   const value = useMemo(
-    () => ({ state, ready, update, replace, run, setBlock, finishSession, resetSession, chat, setChat }),
-    [state, ready, update, replace, run, setBlock, finishSession, resetSession, chat],
+    () => ({ state, ready, update, replace, run, setBlock, finishSession, resetSession, addPractice, chat, setChat }),
+    [state, ready, update, replace, run, setBlock, finishSession, resetSession, addPractice, chat],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -6,6 +6,7 @@ import { canRecognize, canSpeak, englishVoices, speak } from "../../lib/speech";
 import { clearState, defaultState, exportJson, importJson } from "../../lib/state";
 import type { Settings, Theme } from "../../lib/types";
 import { Button, Callout, Card, CardHead, Field, Segmented, TopBar } from "../../ui";
+import SpotifyCard from "./SpotifyCard";
 
 export default function ConfigPage() {
   const { state, update, replace } = useStore();
@@ -68,6 +69,8 @@ export default function ConfigPage() {
           </select>
         </Field>
       </Card>
+
+      <SpotifyCard clientId={s.spotifyClientId} onClientId={(v) => set("spotifyClientId", v.trim())} />
 
       <Card>
         <CardHead title="Aparência e rotina" />

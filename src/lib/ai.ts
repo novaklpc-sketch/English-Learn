@@ -121,6 +121,45 @@ export async function getFeedback(settings: Settings, task: Task, level: string,
   return response.parsed_output;
 }
 
+const ExplainSchema = z.object({
+  meaning: z.string().describe("What the excerpt means, in Brazilian Portuguese, in 1 or 2 sentences."),
+  items: z
+    .array(
+      z.object({
+        expression: z.string().describe("The expression exactly as it appears in the excerpt."),
+        kind: z.enum(["gíria", "phrasal verb", "redução", "expressão", "gramática"]),
+        explanation: z.string().describe("Short explanation in Brazilian Portuguese, including how it is pronounced if it is a reduction."),
+        standard: z.string().describe("The standard, neutral English version of the expression."),
+      }),
+    )
+    .describe("Up to 4 items worth learning, most useful first."),
+});
+
+export type LyricsExplanation = z.infer<typeof ExplainSchema>;
+
+/** Explica um trecho curto de letra (no máximo 2 versos). */
+export async function explainLyrics(settings: Settings, lines: string[], song: { title: string; artist: string }, level: string): Promise<LyricsExplanation> {
+  const anthropic = client(settings);
+  const excerpt = lines.slice(0, 2).join("\n");
+  const response = await anthropic.messages.parse({
+    model: settings.model,
+    max_tokens: 16000,
+    output_config: { effort: "low", format: zodOutputFormat(ExplainSchema) },
+    system:
+      "You are an English teacher helping a Brazilian professional learn English through songs. " +
+      "Explain only the short excerpt you receive. Do not quote or reproduce any other part of the song.",
+    messages: [
+      {
+        role: "user",
+        content: `Learner level: ${level}\nSong: "${song.title}" by ${song.artist}\n\nExcerpt:\n${excerpt}\n\nExplain slang, phrasal verbs, sound reductions (like gonna) and anything a learner at this level would not understand.`,
+      },
+    ],
+  });
+  if (response.stop_reason === "refusal") throw new AiError("O modelo recusou explicar este trecho.");
+  if (!response.parsed_output) throw new AiError("Não foi possível ler a explicação. Tente de novo.");
+  return response.parsed_output;
+}
+
 const CEFR = z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]);
 const AssessmentSchema = z.object({
   range: CEFR,
